@@ -93,6 +93,7 @@ Every time you change the page: check it locally at desktop and phone widths and
 
 ## Working with the user
 
+- **Ask every question with the question tool** (`AskUserQuestion`), not in plain text. This covers intake, which phase to run, folder location, whether to download or show an item, how to treat family statements, and any choice between options. Give 2–4 concrete options, put the recommended one first, and make each question stand alone (name the item or record it is about), because the user may see only the question card. Batch related questions in one call, up to four. If the tool is not available, ask in plain text with numbered options.
 - Report what was found, what was not, and what was not checked. Lead with the answer.
 - When the user sends a photo or a document, look for what it can date or confirm (a uniform stripe, a letterhead, a stamp) and say how sure you are. Leave and furlough dates from the rolls can date family snapshots.
 - Check a souvenir's story against the whole route before captioning: it may fit several places he served.
