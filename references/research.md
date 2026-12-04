@@ -30,7 +30,7 @@ File names carry the date and place so they sort and explain themselves:
 
 If a date is a guess from the file's position, put that in the name too (`-date-unverified`).
 
-Full file units can be hundreds of pages. Ask before downloading a whole roll; usually only the pages that name the person are worth keeping. In the first project the user had the non-matching roll pages deleted.
+Full file units can be hundreds of pages. Ask before downloading a whole roll; usually only the pages that name the person are worth keeping. In the first project the user had the non-matching roll pages deleted. In the Marine project the working set reached 800 MB across 30 file units: keep working downloads in `_raw/`, copy each page that names him to `documents/rolls-<surname>/` as soon as it is read, and clear a month's `_raw/` pages once his line and its footnote are both read.
 
 ## The manifest
 
@@ -57,6 +57,10 @@ Table columns:
 
 When you correct something, change the manifest and say what changed and why. When you re-check a lead and it is still a dead end, add the date and what you tried, so nobody repeats it.
 
+## Timeline file
+
+Keep `timeline.md` beside the manifest: one row per dated fact, with the quote, the file, and how sure it is. The page is built from this file, not from the whole manifest. When the family states a fact the records do not show (where he spent a leave, a wedding date), add it as a row marked "family".
+
 ## Order of work
 
 1. **Frame.** Get the official outline for the ship or unit (for ships, the Dictionary of American Naval Fighting Ships entry; for units, the official unit history or lineage). Compare it to the family timeline and note every mismatch.
@@ -80,4 +84,6 @@ Use subagents for wide, independent searches (for example the national newspaper
 
 - **Personnel file.** The individual's file is at the National Personnel Records Center. It is requested with a form (online or SF-180). Give the user the name, branch, service number, enlistment and discharge dates and places. Ask for the complete file. Do not submit it for them. Check the current fee and wait time rather than quoting from memory.
 - **Uniform and insignia in photos.** Useful for dating a portrait, but say when the reading is yours and not confirmed against a reference.
-- **Family objects.** Letters, jokes copied out by hand, a portrait. Describe them as what they are ("in his hand", "family says…") and avoid claiming authorship or date that the object itself does not show.
+- **Family objects.** Letters, jokes copied out by hand, a portrait, a souvenir. In the manifest, describe them as what they are and note what the object itself shows. On the page, follow the user's rule on family statements (see `page.md`).
+- **Family photographs.** Leave and furlough dates from the rolls can date a family snapshot. Put the reasoning in the manifest.
+- **Two relatives.** When the family has two service pages built this way, the `LOG` lists can be compared for times both men were in the same place. Being at the same atoll or beachhead is not proof they met; say so, and name the records that could narrow it (the ship's action report, the landing plan).

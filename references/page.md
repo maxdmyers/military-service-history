@@ -14,6 +14,10 @@ For a story that is not a sea voyage, rethink the map and the names: "The Voyage
 
 Build the page from what the family supplied first (diary, log, portrait). Add research assets after, from the manifest.
 
+## No diary: the records stand in
+
+When there is no diary, "In His Own Hand" becomes "In the Clerk's Hand": a close-up crop of his line on the roll stacked over the crop of its footnote, beside a typed transcription and a short gloss of the abbreviations. Six to eight entries carry the story. The map still works: one `LOG` row per dated roll fact. Rows whose date or place comes from the unit history and not his own line get `'u'` and say so in the note. Use `'hit'` only for assault dates.
+
 ## Sections, top to bottom
 
 | Section | What it holds | Data |
@@ -59,11 +63,37 @@ The enlarged view (lightbox) shows one image with its caption, "(2 of 7)" when p
 - **Decorative re-creations (an ID tag and the like):** inline SVG, only facts that are known, a visible "re-creation" label, and an `aria-label` saying it is not the original.
 - **The portrait caption:** state only what is known. If the uniform in the photo shows an earlier rank than the one he ended with, caption the photo for what it shows.
 
+## Map extensions
+
+- **Coastline.** A coastline made for one ocean will not reach the rest of the route. Add Natural Earth 1:50m land and lakes (public domain, `nvkelso/natural-earth-vector` on GitHub), clipped to the area needed and thinned to about 0.05°; drop the old polygons there so they do not overlap. About 6,000 points added about 90 KB. Draw large lakes as water.
+- **Land legs.** Mark legs between inland places so the marker is a dot, not a ship. The readout says "By train" only where a record says so, otherwise "En route". Allow a short leg when the leave and arrive dates are the same day. Say on the page that land moves are straight lines, not real routes.
+- **Family routes.** When the family says where he went (home on leave) and the record gives only the start and end, draw the route through that place. If you pick travel days, write them in the manifest as drawn, not from a record.
+- **Headline numbers** computed from the log (ports, miles) may not mean the same for a soldier or Marine as for a sailor. State fixed numbers and say how each is counted.
+
+## Pacing
+
+Short record lines flash by if the map is paced only by days and miles. Defaults that worked: about double the model's travel and stay times; hold key-date cards at about 12 characters a second, at least 12 seconds; on each new log line, slow the clock to about 30% for 2.5 s plus 20 characters a second, divided by the speed setting. Do not stop the clock: a full pause on each line made the user think the map had stopped.
+
+## Building from an earlier page
+
+- A small Node script that slices the model page by marker lines (`const LOG = [`, `const CLIPS = [`, …), drops in new data lists and applies exact-count string replacements is faster and safer than hand edits to a large file. Make it refuse to build if the model's names remain.
+- That check misses leftovers in code: a model image path in a card function, the model man's initials on the map marker. After each build, list every `img/` path, including ones built at run time from data (`'img/'+p.img+'.jpg'`), and check each file exists.
+- Publish image files from the folders, not from a scan of the HTML, for the same reason.
+
+## Tall record pages
+
+Two-sheet roll images are about 1:2.8. An enlarged view that fits the screen height makes them unreadable: use a scrolling image under a pinned caption. Grid thumbnails need `aspect-ratio` and `object-fit:cover; object-position:top`. Phone photos carry EXIF rotation: run `magick … -auto-orient` before any crop.
+
+## Publishing as a Claude artifact
+
+If the user asks for one: the page file has no doctype, html, head or body tags; fonts only from Google Fonts; images go up as separate files beside the page (85 files, about 50 MB, were accepted); side gutters use `max(…, env(safe-area-inset-…))`. Keep a wrapped `index.html` for local viewing, built from the same source. A local copy opened in the built-in browser may load as a `data:` snapshot where every image looks broken; that proves nothing about the published page. If the artifact needs sign-in in the browser pane, ask the user for a screenshot.
+
 ## Editing safely
 
-- The file can hold many `\uXXXX` escapes inside JavaScript strings. An edit tool may turn an escape into the real character and then report "no changes". For edits that touch escapes, use a small Python replace with an assertion that the old text occurs exactly once.
+- The file can hold many `\uXXXX` escapes inside JavaScript strings. An edit tool may turn an escape into the real character and then report "no changes". For edits that touch escapes, use a small script replace (Node, or Python if it works) with an assertion that the old text occurs exactly once.
 - Escapes are right inside script strings and wrong in HTML markup, where they show literally.
 - When the user says not to modify the page or images, do not. Report anything broken instead. Later requests to change specific things override that for those things.
+- Do not assume a local preview server can be started or that page building can go to a subagent; both were refused in one session. Headless Chrome on macOS will not go narrower than about 500 px, so ask for a real-phone look.
 - After each change: serve the folder locally, open it in a browser, check the console, and look at desktop and phone widths. Lazy-loaded images report zero width until scrolled into view; that is not an error.
 - The enlarged view on phones: the caption must stay on screen (let it scroll inside its own area if long), the Close button sits above the image, and the arrows need a dark backing over white pages. Size the image with `dvh` units and a `vh` fallback. Emulation does not show a phone browser's toolbars, so ask the user to check on a real phone.
 - Reset any emulated viewport when done, and stop the local server.
@@ -71,6 +101,9 @@ The enlarged view (lightbox) shows one image with its caption, "(2 of 7)" when p
 ## Things the page should say honestly
 
 - Headline numbers that are estimates are marked as such.
-- Uncertain dates carry "(?)".
-- Where the diary and the records differ, a card can say so.
-- Credits under the archive name the holding institutions.
+- Uncertain record dates carry "(?)"; transcriptions can keep "[name unclear]" and "exact month not confirmed".
+- Credits under the archive name the holding institutions, and copyright notices where a page carries one.
+
+## Family statements and hedges
+
+Ask at intake how the user wants family statements on the page. In the Marine project the user asked that the page state the family's account as fact (a souvenir's island, his job, his wife, the wedding date) and not second-guess it; a card that weighed the family's first account against the rolls was removed. They also had research hedges taken out of the page text ("hard to line up, so we mark this as likely", "probably…", guesses about when a photo was taken). Rule when the user asks for this: the page states what is known; the manifest holds the doubt, the sources and the conflicts. Record-level markers like "(?)" can stay.

@@ -22,7 +22,7 @@ Read the branch guide before you search:
 | Navy | `references/navy.md` | Tested end to end |
 | Army (ground) | `references/army.md` | Sources checked against the archives' pages; catalog method tested; not yet run on a person |
 | Army Air Forces | `references/army-air-forces.md` | Same as Army |
-| Marine Corps | `references/marines.md` | Sources checked; not yet run on a person |
+| Marine Corps | `references/marines.md` | Run end to end on one enlisted Marine, WWII |
 | Air Force, 1947 on (Cold War) | `references/air-force.md` | Sources checked; catalog series read; not yet run on a person |
 
 When a guide turns out wrong or thin, fix it after the work with what was actually tested. Each guide says what was verified and how.
@@ -33,7 +33,7 @@ This is family history. A wrong date, or the wrong man with the same name, gets 
 
 - For every file, record where it came from and what the source itself says it shows.
 - Say plainly whether you read a page yourself, a subagent read it, or only text recognition did. These are different levels of trust.
-- If a date, place, ship, unit or caption is uncertain, say so in the manifest and in the caption. "Date unknown" is a good caption.
+- If a date, place, ship, unit or caption is uncertain, say so in the manifest and in the caption. "Date unknown" is a good caption. Exception: if the user asks that the page state the family's account as fact, do that on the page and keep the doubt in the manifest (see `references/page.md`).
 - When sources disagree (the diary says the 20th, the action report says the 21st), report both. Do not pick one quietly. Put disagreements at the top of the manifest where the user sees them first.
 - When an earlier finding of yours turns out wrong, say so and correct the manifest. In the first project the answer to "was he aboard on commissioning day?" was first no, then yes: he was on a separate roll kept by a sub-unit.
 - Do not invent details to make something look complete. A re-created ID tag on the first page leaves off blood type and tetanus date because they were not known, and carries a visible "re-creation" label.
@@ -47,14 +47,17 @@ The person researched and their family are private individuals. Keep their detai
 
 Before searching, get what the family has. A few facts cut the search from thousands of pages to a handful:
 
-- Full legal name with middle name. Nicknames do not appear in rolls.
+- Full legal name with middle name. Nicknames do not appear in rolls. Read names back to the user: a typo at intake shows up later as a false conflict.
 - Branch and era, and ship or unit if known. An airman of World War II was in the Army Air Forces; from September 1947 it is the separate Air Force, with different records.
 - Whether the person is living, and when they left the service. Records under 62 years old are not public: the veteran or a close relative has to ask for them (see `references/air-force.md`). If the person is living, the work is done with them, not about them.
 - Service or serial number, if any paper shows it. This is the best single key: text recognition mangles names but often gets numbers.
 - Hometown and county. The hometown paper is usually the richest source about the person rather than the unit.
 - Enlistment and discharge dates and places, even approximate.
 - What they hold: diary, letters, photos, discharge paper, medals, a portrait. Ask for scans laid flat and in focus; phone photos of prints add blur.
-- The timeline as the family tells it. Treat it as claims to check, not facts.
+- The timeline as the family tells it. Treat it as claims to check, not facts. For each claim ask how sure the family is and who said it; first accounts get corrected.
+- How the page should treat family statements: as fact, or with their source shown.
+- Check the name, age and birth date on every document the family gives you. A same-named father's or son's paper is an easy mistake.
+- A headstone application (DD Form 1330) or a draft card made at discharge can give the service number and dates when there is no discharge paper.
 
 If the number is not known, the first research goal is to find it (a roll, an enlistment database, the hometown paper, the discharge paper). For the Army and Army Air Forces the discharge paper matters most, because many personnel files burned in 1973.
 
@@ -91,7 +94,8 @@ Every time you change the page: check it locally at desktop and phone widths and
 ## Working with the user
 
 - Report what was found, what was not, and what was not checked. Lead with the answer.
-- When the user sends a photo or a document, look for what it can date or confirm (a uniform stripe, a letterhead, a stamp) and say how sure you are.
+- When the user sends a photo or a document, look for what it can date or confirm (a uniform stripe, a letterhead, a stamp) and say how sure you are. Leave and furlough dates from the rolls can date family snapshots.
+- Check a souvenir's story against the whole route before captioning: it may fit several places he served.
 - Material from the family can be personal or bawdy. Whether it goes on a family page is the user's call; say what it is and ask once.
 - Requests to physical archives (personnel files, unit history files) are forms the user submits. Give them the exact identifiers to put on the form; do not submit for them.
 - Keep the manifest current. It is the hand-off document between sessions.
